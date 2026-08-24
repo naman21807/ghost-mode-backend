@@ -1,0 +1,6 @@
+```bash
+git clone <YOUR_GITHUB_REPO_URL>
+cd <PROJECT_FOLDER>
+npm install
+npm run dev
+```
