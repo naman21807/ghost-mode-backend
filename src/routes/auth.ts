@@ -1,6 +1,7 @@
 import { FastifyInstance } from "fastify";
 import { z } from "zod";
 import argon2 from "argon2";
+import crypto from "node:crypto";
 import { prisma } from "../lib/prisma";
 
 const registerSchema = z.object({
@@ -15,6 +16,11 @@ const registerSchema = z.object({
       /[^A-Za-z0-9]/,
       "Password must contain at least one special character"
     ),
+});
+
+const loginSchema = z.object({
+  email: z.email(),
+  password: z.string().min(1, "Password is required"),
 });
 
 export async function authRoutes(app: FastifyInstance) {
@@ -64,9 +70,68 @@ export async function authRoutes(app: FastifyInstance) {
     });
   });
 
-  app.post("/login", async () => {
-    return {
-      message: "Login endpoint",
-    };
+  app.post("/login", async (request, reply) => {
+    const result = loginSchema.safeParse(request.body);
+
+    if (!result.success) {
+      return reply.status(400).send({
+        error: "Validation failed",
+        message: "Invalid login data",
+        details: result.error.issues,
+      });
+    }
+
+    const data = result.data;
+
+    const user = await prisma.user.findUnique({
+      where: {
+        email: data.email,
+      },
+    });
+
+    if (!user) {
+      return reply.status(401).send({
+        error: "Unauthorized",
+        message: "Invalid email or password",
+      });
+    }
+
+    const passwordValid = await argon2.verify(
+      user.passwordHash,
+      data.password
+    );
+
+    if (!passwordValid) {
+      return reply.status(401).send({
+        error: "Unauthorized",
+        message: "Invalid email or password",
+      });
+    }
+
+    const token = crypto.randomBytes(32).toString("hex");
+
+    const expiresAt = new Date();
+    expiresAt.setDate(expiresAt.getDate() + 7);
+
+    const session = await prisma.session.create({
+      data: {
+        token,
+        userId: user.id,
+        expiresAt,
+      },
+    });
+
+    return reply.status(200).send({
+      message: "Login successful",
+      session: {
+        token: session.token,
+        expiresAt: session.expiresAt,
+      },
+      user: {
+        id: user.id,
+        email: user.email,
+        emailVerified: user.emailVerified,
+      },
+    });
   });
 }
