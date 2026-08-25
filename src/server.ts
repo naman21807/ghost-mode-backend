@@ -1,3 +1,6 @@
+import "dotenv/config";
+import { healthRoutes } from "./routes/health";
+import { authRoutes } from "./routes/auth";
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 import jwt from "@fastify/jwt";
@@ -15,14 +18,10 @@ async function startServer() {
     await app.register(jwt, {
       secret: process.env.JWT_SECRET || "development-secret",
     });
-
-    app.get("/health", async () => {
-      return {
-        status: "ok",
-        message: "Ghost Mode backend is running",
-      };
-    });
-
+    await app.register(healthRoutes);
+    await app.register(authRoutes, {
+          prefix: "/auth",
+            });
     await app.listen({
       port: PORT,
       host: "0.0.0.0",
