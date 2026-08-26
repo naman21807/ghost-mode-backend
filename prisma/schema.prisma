@@ -8,15 +8,15 @@ datasource db {
 }
 
 model User {
-  id            String   @id @default(cuid())
-  email         String   @unique
-  passwordHash  String
-  emailVerified Boolean  @default(false)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-
-  sessions           Session[]
+  id                 String              @id @default(cuid())
+  email              String              @unique
+  passwordHash       String
+  emailVerified      Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
   emailVerifications EmailVerification[]
+  sessions           Session[]
+  passwordResets     PasswordReset[]
 }
 
 model Session {
@@ -25,8 +25,7 @@ model Session {
   userId    String
   expiresAt DateTime
   createdAt DateTime @default(now())
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
 }
@@ -37,8 +36,24 @@ model EmailVerification {
   otpHash   String
   expiresAt DateTime
   createdAt DateTime @default(now())
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attempts  Int      @default(0)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+model PasswordReset {
+  id                 String    @id @default(cuid())
+  userId             String
+  otpHash            String
+  expiresAt          DateTime
+  createdAt          DateTime  @default(now())
+  attempts           Int       @default(0)
+  verifiedAt         DateTime?
+  resetTokenHash     String?
+  resetTokenExpiresAt DateTime?
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([resetTokenHash])
 }

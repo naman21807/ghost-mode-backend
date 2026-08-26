@@ -20,8 +20,18 @@ export type EmailVerificationModel = runtime.Types.Result.DefaultSelection<Prism
 
 export type AggregateEmailVerification = {
   _count: EmailVerificationCountAggregateOutputType | null
+  _avg: EmailVerificationAvgAggregateOutputType | null
+  _sum: EmailVerificationSumAggregateOutputType | null
   _min: EmailVerificationMinAggregateOutputType | null
   _max: EmailVerificationMaxAggregateOutputType | null
+}
+
+export type EmailVerificationAvgAggregateOutputType = {
+  attempts: number | null
+}
+
+export type EmailVerificationSumAggregateOutputType = {
+  attempts: number | null
 }
 
 export type EmailVerificationMinAggregateOutputType = {
@@ -30,6 +40,7 @@ export type EmailVerificationMinAggregateOutputType = {
   otpHash: string | null
   expiresAt: Date | null
   createdAt: Date | null
+  attempts: number | null
 }
 
 export type EmailVerificationMaxAggregateOutputType = {
@@ -38,6 +49,7 @@ export type EmailVerificationMaxAggregateOutputType = {
   otpHash: string | null
   expiresAt: Date | null
   createdAt: Date | null
+  attempts: number | null
 }
 
 export type EmailVerificationCountAggregateOutputType = {
@@ -46,9 +58,18 @@ export type EmailVerificationCountAggregateOutputType = {
   otpHash: number
   expiresAt: number
   createdAt: number
+  attempts: number
   _all: number
 }
 
+
+export type EmailVerificationAvgAggregateInputType = {
+  attempts?: true
+}
+
+export type EmailVerificationSumAggregateInputType = {
+  attempts?: true
+}
 
 export type EmailVerificationMinAggregateInputType = {
   id?: true
@@ -56,6 +77,7 @@ export type EmailVerificationMinAggregateInputType = {
   otpHash?: true
   expiresAt?: true
   createdAt?: true
+  attempts?: true
 }
 
 export type EmailVerificationMaxAggregateInputType = {
@@ -64,6 +86,7 @@ export type EmailVerificationMaxAggregateInputType = {
   otpHash?: true
   expiresAt?: true
   createdAt?: true
+  attempts?: true
 }
 
 export type EmailVerificationCountAggregateInputType = {
@@ -72,6 +95,7 @@ export type EmailVerificationCountAggregateInputType = {
   otpHash?: true
   expiresAt?: true
   createdAt?: true
+  attempts?: true
   _all?: true
 }
 
@@ -113,6 +137,18 @@ export type EmailVerificationAggregateArgs<ExtArgs extends runtime.Types.Extensi
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: EmailVerificationAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: EmailVerificationSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: EmailVerificationMinAggregateInputType
@@ -143,6 +179,8 @@ export type EmailVerificationGroupByArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   _count?: EmailVerificationCountAggregateInputType | true
+  _avg?: EmailVerificationAvgAggregateInputType
+  _sum?: EmailVerificationSumAggregateInputType
   _min?: EmailVerificationMinAggregateInputType
   _max?: EmailVerificationMaxAggregateInputType
 }
@@ -153,7 +191,10 @@ export type EmailVerificationGroupByOutputType = {
   otpHash: string
   expiresAt: Date
   createdAt: Date
+  attempts: number
   _count: EmailVerificationCountAggregateOutputType | null
+  _avg: EmailVerificationAvgAggregateOutputType | null
+  _sum: EmailVerificationSumAggregateOutputType | null
   _min: EmailVerificationMinAggregateOutputType | null
   _max: EmailVerificationMaxAggregateOutputType | null
 }
@@ -182,6 +223,7 @@ export type EmailVerificationWhereInput = {
   otpHash?: Prisma.StringFilter<"EmailVerification"> | string
   expiresAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
+  attempts?: Prisma.IntFilter<"EmailVerification"> | number
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
@@ -191,6 +233,7 @@ export type EmailVerificationOrderByWithRelationInput = {
   otpHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -203,6 +246,7 @@ export type EmailVerificationWhereUniqueInput = Prisma.AtLeast<{
   otpHash?: Prisma.StringFilter<"EmailVerification"> | string
   expiresAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
+  attempts?: Prisma.IntFilter<"EmailVerification"> | number
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
 
@@ -212,9 +256,12 @@ export type EmailVerificationOrderByWithAggregationInput = {
   otpHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   _count?: Prisma.EmailVerificationCountOrderByAggregateInput
+  _avg?: Prisma.EmailVerificationAvgOrderByAggregateInput
   _max?: Prisma.EmailVerificationMaxOrderByAggregateInput
   _min?: Prisma.EmailVerificationMinOrderByAggregateInput
+  _sum?: Prisma.EmailVerificationSumOrderByAggregateInput
 }
 
 export type EmailVerificationScalarWhereWithAggregatesInput = {
@@ -226,6 +273,7 @@ export type EmailVerificationScalarWhereWithAggregatesInput = {
   otpHash?: Prisma.StringWithAggregatesFilter<"EmailVerification"> | string
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"EmailVerification"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"EmailVerification"> | Date | string
+  attempts?: Prisma.IntWithAggregatesFilter<"EmailVerification"> | number
 }
 
 export type EmailVerificationCreateInput = {
@@ -233,6 +281,7 @@ export type EmailVerificationCreateInput = {
   otpHash: string
   expiresAt: Date | string
   createdAt?: Date | string
+  attempts?: number
   user: Prisma.UserCreateNestedOneWithoutEmailVerificationsInput
 }
 
@@ -242,6 +291,7 @@ export type EmailVerificationUncheckedCreateInput = {
   otpHash: string
   expiresAt: Date | string
   createdAt?: Date | string
+  attempts?: number
 }
 
 export type EmailVerificationUpdateInput = {
@@ -249,6 +299,7 @@ export type EmailVerificationUpdateInput = {
   otpHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.UserUpdateOneRequiredWithoutEmailVerificationsNestedInput
 }
 
@@ -258,6 +309,7 @@ export type EmailVerificationUncheckedUpdateInput = {
   otpHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type EmailVerificationCreateManyInput = {
@@ -266,6 +318,7 @@ export type EmailVerificationCreateManyInput = {
   otpHash: string
   expiresAt: Date | string
   createdAt?: Date | string
+  attempts?: number
 }
 
 export type EmailVerificationUpdateManyMutationInput = {
@@ -273,6 +326,7 @@ export type EmailVerificationUpdateManyMutationInput = {
   otpHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type EmailVerificationUncheckedUpdateManyInput = {
@@ -281,6 +335,7 @@ export type EmailVerificationUncheckedUpdateManyInput = {
   otpHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type EmailVerificationListRelationFilter = {
@@ -299,6 +354,11 @@ export type EmailVerificationCountOrderByAggregateInput = {
   otpHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
+}
+
+export type EmailVerificationAvgOrderByAggregateInput = {
+  attempts?: Prisma.SortOrder
 }
 
 export type EmailVerificationMaxOrderByAggregateInput = {
@@ -307,6 +367,7 @@ export type EmailVerificationMaxOrderByAggregateInput = {
   otpHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
 }
 
 export type EmailVerificationMinOrderByAggregateInput = {
@@ -315,6 +376,11 @@ export type EmailVerificationMinOrderByAggregateInput = {
   otpHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
+}
+
+export type EmailVerificationSumOrderByAggregateInput = {
+  attempts?: Prisma.SortOrder
 }
 
 export type EmailVerificationCreateNestedManyWithoutUserInput = {
@@ -359,11 +425,20 @@ export type EmailVerificationUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.EmailVerificationScalarWhereInput | Prisma.EmailVerificationScalarWhereInput[]
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type EmailVerificationCreateWithoutUserInput = {
   id?: string
   otpHash: string
   expiresAt: Date | string
   createdAt?: Date | string
+  attempts?: number
 }
 
 export type EmailVerificationUncheckedCreateWithoutUserInput = {
@@ -371,6 +446,7 @@ export type EmailVerificationUncheckedCreateWithoutUserInput = {
   otpHash: string
   expiresAt: Date | string
   createdAt?: Date | string
+  attempts?: number
 }
 
 export type EmailVerificationCreateOrConnectWithoutUserInput = {
@@ -408,6 +484,7 @@ export type EmailVerificationScalarWhereInput = {
   otpHash?: Prisma.StringFilter<"EmailVerification"> | string
   expiresAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
+  attempts?: Prisma.IntFilter<"EmailVerification"> | number
 }
 
 export type EmailVerificationCreateManyUserInput = {
@@ -415,6 +492,7 @@ export type EmailVerificationCreateManyUserInput = {
   otpHash: string
   expiresAt: Date | string
   createdAt?: Date | string
+  attempts?: number
 }
 
 export type EmailVerificationUpdateWithoutUserInput = {
@@ -422,6 +500,7 @@ export type EmailVerificationUpdateWithoutUserInput = {
   otpHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type EmailVerificationUncheckedUpdateWithoutUserInput = {
@@ -429,6 +508,7 @@ export type EmailVerificationUncheckedUpdateWithoutUserInput = {
   otpHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type EmailVerificationUncheckedUpdateManyWithoutUserInput = {
@@ -436,6 +516,7 @@ export type EmailVerificationUncheckedUpdateManyWithoutUserInput = {
   otpHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -446,6 +527,7 @@ export type EmailVerificationSelect<ExtArgs extends runtime.Types.Extensions.Int
   otpHash?: boolean
   expiresAt?: boolean
   createdAt?: boolean
+  attempts?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["emailVerification"]>
 
@@ -455,6 +537,7 @@ export type EmailVerificationSelectCreateManyAndReturn<ExtArgs extends runtime.T
   otpHash?: boolean
   expiresAt?: boolean
   createdAt?: boolean
+  attempts?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["emailVerification"]>
 
@@ -464,6 +547,7 @@ export type EmailVerificationSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   otpHash?: boolean
   expiresAt?: boolean
   createdAt?: boolean
+  attempts?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["emailVerification"]>
 
@@ -473,9 +557,10 @@ export type EmailVerificationSelectScalar = {
   otpHash?: boolean
   expiresAt?: boolean
   createdAt?: boolean
+  attempts?: boolean
 }
 
-export type EmailVerificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "otpHash" | "expiresAt" | "createdAt", ExtArgs["result"]["emailVerification"]>
+export type EmailVerificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "otpHash" | "expiresAt" | "createdAt" | "attempts", ExtArgs["result"]["emailVerification"]>
 export type EmailVerificationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -497,6 +582,7 @@ export type $EmailVerificationPayload<ExtArgs extends runtime.Types.Extensions.I
     otpHash: string
     expiresAt: Date
     createdAt: Date
+    attempts: number
   }, ExtArgs["result"]["emailVerification"]>
   composites: {}
 }
@@ -926,6 +1012,7 @@ export interface EmailVerificationFieldRefs {
   readonly otpHash: Prisma.FieldRef<"EmailVerification", 'String'>
   readonly expiresAt: Prisma.FieldRef<"EmailVerification", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"EmailVerification", 'DateTime'>
+  readonly attempts: Prisma.FieldRef<"EmailVerification", 'Int'>
 }
     
 

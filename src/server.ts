@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { userRoutes } from "./routes/users";
 import { healthRoutes } from "./routes/health";
 import { authRoutes } from "./routes/auth";
 import Fastify from "fastify";
@@ -22,6 +23,7 @@ async function startServer() {
     await app.register(authRoutes, {
           prefix: "/auth",
             });
+    await app.register(userRoutes);
     await app.listen({
       port: PORT,
       host: "0.0.0.0",

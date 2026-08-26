@@ -32,3 +32,8 @@ export type Session = Prisma.SessionModel
  * 
  */
 export type EmailVerification = Prisma.EmailVerificationModel
+/**
+ * Model PasswordReset
+ * 
+ */
+export type PasswordReset = Prisma.PasswordResetModel

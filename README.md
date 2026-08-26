@@ -1,106 +1,94 @@
-<div align="center">
+# 👻 Ghost Mode — Backend
 
-# 👻 GHOST MODE
-
-### *Communicate. Connect. Disappear.*
-
-**Privacy-first peer-to-peer communication.**
-
-<br>
-
-![Status](https://img.shields.io/badge/status-in%20development-8b5cf6?style=for-the-badge)
-![TypeScript](https://img.shields.io/badge/TypeScript-7.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Fastify](https://img.shields.io/badge/Fastify-5.x-000000?style=for-the-badge&logo=fastify&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-7.x-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-
-<br>
-
-> **A communication platform designed around privacy, minimal data retention, and ephemeral interaction.**
-
-</div>
+> The backend powering Ghost Mode — a privacy-focused social platform built around identity, authentication, and controlled interaction.
 
 ---
 
-## 🌑 The Idea
+## 🚀 Project Status
 
-Most communication platforms are designed to **remember everything**.
-
-Ghost Mode takes the opposite approach.
-
-<div align="center">
-
-### 🕵️ Less Data
-**Collect only what is necessary.**
-
-### 🧹 Less Storage
-**Don't keep what doesn't need to exist.**
-
-### 🔐 More Privacy
-**Protect what must be stored.**
-
-### 👻 More Ephemeral
-**Communication shouldn't automatically become a permanent record.**
-
-</div>
-
----
-
-# 🏗️ Architecture
+### Backend MVP — Authentication Foundation
 
 ```text
-                         👻 GHOST MODE
-                              │
-                              ▼
-                    ┌──────────────────┐
-                    │    FRONTEND      │
-                    │   Web / App UI   │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │   FASTIFY API    │
-                    │    REST / HTTP   │
-                    └────────┬─────────┘
-                             │
-             ┌───────────────┼───────────────┐
-             │               │               │
-             ▼               ▼               ▼
-       ┌──────────┐    ┌──────────┐    ┌──────────┐
-       │   AUTH   │    │ REALTIME │    │  EMAIL   │
-       │          │    │          │    │   OTP    │
-       └────┬─────┘    └────┬─────┘    └──────────┘
-            │               │
-            └───────────────┼───────────────┐
-                            ▼               │
-                    ┌──────────────────┐    │
-                    │    POSTGRESQL    │    │
-                    │      PRISMA      │    │
-                    └──────────────────┘    │
-                                            │
-                              ┌─────────────┘
-                              ▼
-                       🔒 Protected Data
+██████████████████████████████████████████████████  AUTH COMPLETE
 ```
+
+| System | Status |
+|---|:---:|
+| User registration | ✅ |
+| Password authentication | ✅ |
+| Password hashing | ✅ |
+| UPES email restriction | ✅ |
+| Email verification | ✅ |
+| OTP generation | ✅ |
+| OTP expiration | ✅ |
+| OTP attempt protection | ✅ |
+| OTP resend cooldown | ✅ |
+| Login | ✅ |
+| Session creation | ✅ |
+| 6-month sessions | ✅ |
+| Forgot password | ✅ |
+| Password reset OTP | ✅ |
+| New password creation | ✅ |
+| Session invalidation after reset | ✅ |
+| Logout | ✅ |
+| Database migrations | ✅ |
+| TypeScript validation | ✅ |
 
 ---
 
-# ⚡ Tech Stack
+# 🧠 What Is Ghost Mode?
 
-<div align="center">
+Ghost Mode is a privacy-focused social platform designed around controlled identity and interaction.
 
-| Technology | Role |
-|:---:|:---|
-| 🟦 **TypeScript** | Backend language |
-| ⚡ **Fastify** | High-performance API server |
-| 🐘 **PostgreSQL** | Persistent database |
-| ◇ **Prisma** | Database ORM |
-| 🛡️ **Zod** | Schema validation |
-| 🔑 **JWT** | Authentication |
-| 🔐 **Argon2** | Password hashing |
-| 📧 **Email Provider** | OTP verification |
+The backend is responsible for:
 
-</div>
+- Authentication
+- User identity
+- Email verification
+- Password security
+- Sessions
+- Account recovery
+- User data
+- Future social features
+
+The backend is being built as a modular foundation so additional Ghost Mode features can be added without rebuilding the authentication layer.
+
+---
+
+# 🏗️ Current Architecture
+
+```text
+Frontend
+   │
+   │ HTTP / JSON
+   ▼
+┌─────────────────────────────┐
+│        Fastify Server       │
+├─────────────────────────────┤
+│                             │
+│        Auth Routes          │
+│                             │
+│  Register                   │
+│  Login                      │
+│  OTP Verification           │
+│  Forgot Password            │
+│  Password Reset             │
+│  Logout                     │
+│                             │
+├─────────────────────────────┤
+│      Authentication         │
+│        Middleware           │
+├─────────────────────────────┤
+│                             │
+│          Prisma             │
+│                             │
+├─────────────────────────────┤
+│        PostgreSQL           │
+└─────────────────────────────┘
+          │
+          └──────► Resend
+                  Email delivery
+```
 
 ---
 
@@ -109,336 +97,665 @@ Ghost Mode takes the opposite approach.
 ```text
 ghost-mode-backend/
 │
-├── 📂 prisma/
-│   ├── 📂 migrations/
-│   └── 📄 schema.prisma
+├── prisma/
+│   ├── migrations/
+│   └── schema.prisma
 │
-├── 📂 src/
-│   ├── 📂 config/
-│   ├── 📂 controllers/
-│   ├── 📂 middleware/
-│   ├── 📂 routes/
-│   ├── 📂 services/
-│   ├── 📂 signaling/
-│   ├── 📂 sockets/
-│   ├── 📂 utils/
-│   └── 📄 server.ts
+├── src/
+│   │
+│   ├── generated/
+│   │   └── prisma/
+│   │
+│   ├── lib/
+│   │   ├── email.ts
+│   │   └── prisma.ts
+│   │
+│   ├── middleware/
+│   │   └── auth.ts
+│   │
+│   ├── routes/
+│   │   ├── auth.ts
+│   │   └── user.ts
+│   │
+│   └── server.ts
 │
-├── 📂 tests/
-│
-├── 🔒 .env
-├── 📄 .env.example
-├── 📄 package.json
-├── 📄 package-lock.json
-├── 📄 prisma.config.ts
-├── 📄 tsconfig.json
-└── 📄 README.md
-```
-
----
-
-# 📊 Development Progress
-
-### Overall
-
-```text
-████████████████████░░░░░░░░░░░░░░░░░░░░  ~20%
-```
-
-### Backend Foundation
-
-```text
-████████████████████████████████████░░░░  ~85%
-```
-
-### Database
-
-```text
-████████████████████████████████████████  100%
-```
-
-### Authentication
-
-```text
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    0%
-```
-
-### Real-Time Communication
-
-```text
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    0%
+├── .env
+├── package.json
+├── prisma.config.ts
+├── tsconfig.json
+└── README.md
 ```
 
 ---
 
 # 🔐 Authentication
 
-The authentication system is designed around secure password storage and email verification.
+Ghost Mode uses password-based authentication.
+
+OTP is used for:
+
+1. Initial email verification
+2. Password recovery
+
+OTP is not required for normal login.
+
+---
+
+# 📝 Sign Up
+
+### Endpoint
+
+```http
+POST /auth/register
+```
+
+### Request
+
+```json
+{
+  "email": "student@stu.upes.ac.in",
+  "password": "GhostMode@123"
+}
+```
+
+### Password Requirements
+
+Passwords must contain:
+
+- At least 8 characters
+- At least 1 uppercase letter
+- At least 1 lowercase letter
+- At least 1 number
+- At least 1 special character
+
+### Registration Flow
 
 ```text
-┌───────────────┐
-│    REGISTER   │
-└───────┬───────┘
-        │
-        ▼
-┌───────────────────┐
-│ Validate Input    │
-└────────┬──────────┘
-         │
-         ▼
-┌───────────────────┐
-│ Argon2 Hash       │
-│ Password          │
-└────────┬──────────┘
-         │
-         ▼
-┌───────────────────┐
-│ Create User       │
-└────────┬──────────┘
-         │
-         ▼
-┌───────────────────┐
-│ Generate 6-digit  │
-│ OTP               │
-└────────┬──────────┘
-         │
-         ▼
-┌───────────────────┐
-│ Hash + Store OTP  │
-└────────┬──────────┘
-         │
-         ▼
-┌───────────────────┐
-│ Send Email        │
-└────────┬──────────┘
-         │
-         ▼
-┌───────────────────┐
-│ Verify OTP        │
-└────────┬──────────┘
-         │
-         ▼
-      🔓 VERIFIED
+Email + Password
+       │
+       ▼
+Validate input
+       │
+       ▼
+Hash password with Argon2
+       │
+       ▼
+Create account
+       │
+       ▼
+Generate 6-digit OTP
+       │
+       ▼
+Hash OTP
+       │
+       ▼
+Send OTP through Resend
+       │
+       ▼
+User verifies OTP
+       │
+       ▼
+Account activated
 ```
+
+Passwords are never stored in plaintext.
+
+---
+
+# 📧 Email Verification
+
+### Request OTP
+
+```http
+POST /auth/request-otp
+```
+
+### Verify OTP
+
+```http
+POST /auth/verify-otp
+```
+
+OTP security:
+
+- 6 digits
+- 10-minute expiration
+- Maximum 5 incorrect attempts
+- 60-second resend cooldown
+- OTP stored as an Argon2 hash
+- OTP deleted after successful verification
+
+---
+
+# 🔑 Login
+
+### Endpoint
+
+```http
+POST /auth/login
+```
+
+### Request
+
+```json
+{
+  "email": "student@stu.upes.ac.in",
+  "password": "GhostMode@123"
+}
+```
+
+### Flow
+
+```text
+Email + Password
+       │
+       ▼
+Find user
+       │
+       ▼
+Check email verification
+       │
+       ▼
+Verify Argon2 password hash
+       │
+       ▼
+Create session
+       │
+       ▼
+Login successful
+```
+
+Successful login creates a 6-month session.
+
+---
+
+# 🔄 Forgot Password
+
+Ghost Mode supports a standard password recovery flow.
+
+### Step 1 — Request Reset
+
+```http
+POST /auth/forgot-password
+```
+
+```json
+{
+  "email": "student@stu.upes.ac.in"
+}
+```
+
+The backend sends a password-reset OTP.
+
+For security, the endpoint does not reveal whether an email belongs to an account.
+
+---
+
+### Step 2 — Verify OTP
+
+```http
+POST /auth/verify-reset-otp
+```
+
+```json
+{
+  "email": "student@stu.upes.ac.in",
+  "otp": "123456"
+}
+```
+
+If the OTP is correct, the backend returns a short-lived reset token.
+
+---
+
+### Step 3 — Set New Password
+
+```http
+POST /auth/reset-password
+```
+
+```json
+{
+  "resetToken": "RESET_TOKEN",
+  "newPassword": "NewPassword@123"
+}
+```
+
+The new password goes through the same password requirements as registration.
+
+It is then hashed using Argon2.
+
+---
+
+# 🛡️ Password Reset Security
+
+Password reset includes:
+
+- 6-digit OTP
+- 10-minute OTP expiration
+- Maximum 5 incorrect attempts
+- 60-second resend cooldown
+- Hashed OTP storage
+- Short-lived reset token
+- Hashed reset token storage
+- One-time reset token
+- Argon2 password hashing
+- Existing sessions invalidated after password change
+
+```text
+Forgot Password
+       │
+       ▼
+Enter Email
+       │
+       ▼
+OTP Sent
+       │
+       ▼
+Verify OTP
+       │
+       ▼
+Reset Token
+       │
+       ▼
+Enter New Password
+       │
+       ▼
+Password Updated
+       │
+       ▼
+Old Sessions Destroyed
+       │
+       ▼
+Login Again
+```
+
+---
+
+# 🚪 Logout
+
+Logout is an authenticated in-app action.
+
+### Endpoint
+
+```http
+POST /auth/logout
+```
+
+The current session is deleted.
+
+Logout is therefore part of the authenticated Ghost Mode application rather than the public landing/authentication experience.
+
+---
+
+# 🎫 Sessions
+
+Successful login creates a random session token.
+
+Current session lifetime:
+
+```text
+6 months
+```
+
+Sessions are stored in PostgreSQL.
+
+Each session contains:
+
+```text
+id
+token
+userId
+expiresAt
+createdAt
+```
+
+Password resets invalidate all existing sessions for the affected account.
 
 ---
 
 # 🗄️ Database
 
-Current database models:
+Ghost Mode currently uses:
 
 ```text
-                     ┌──────────────┐
-                     │     USER     │
-                     ├──────────────┤
-                     │ id           │
-                     │ email        │
-                     │ passwordHash │
-                     │ emailVerified│
-                     │ createdAt    │
-                     │ updatedAt    │
-                     └──────┬───────┘
-                            │
-                  ┌─────────┴─────────┐
-                  │                   │
-                  ▼                   ▼
-          ┌──────────────┐    ┌──────────────────┐
-          │   SESSION    │    │ EMAIL VERIFICATION│
-          ├──────────────┤    ├──────────────────┤
-          │ id           │    │ id               │
-          │ token        │    │ userId           │
-          │ userId       │    │ otpHash          │
-          │ expiresAt    │    │ expiresAt        │
-          │ createdAt    │    │ createdAt        │
-          └──────────────┘    └──────────────────┘
+PostgreSQL
+     │
+     ▼
+Prisma ORM
 ```
 
-> 🔒 **Passwords and OTPs are never stored in plaintext.**
+Current core models:
+
+```text
+User
+ │
+ ├── EmailVerification
+ ├── PasswordReset
+ └── Session
+```
+
+### User
+
+Stores:
+
+- User ID
+- Email
+- Password hash
+- Email verification status
+- Creation timestamp
+- Update timestamp
+
+### EmailVerification
+
+Stores:
+
+- OTP hash
+- Expiration
+- Attempt count
+- User relationship
+
+### PasswordReset
+
+Stores:
+
+- Password reset OTP hash
+- Expiration
+- Attempt count
+- Verification timestamp
+- Password reset token hash
+- Reset token expiration
+- User relationship
+
+### Session
+
+Stores:
+
+- Session token
+- User relationship
+- Expiration
+- Creation timestamp
 
 ---
 
-# 🚀 Getting Started
+# 📮 Email Delivery
 
-## 1. Clone
+Ghost Mode currently uses:
 
-```bash
-git clone <YOUR_GITHUB_REPO_URL>
-cd ghost-mode-backend
+```text
+Resend
 ```
 
-## 2. Install
+Verified sender:
 
-```bash
+```text
+noreply@ghostmode.space
+```
+
+Email functionality currently includes:
+
+- Test email
+- Signup verification OTP
+- Password reset OTP
+
+---
+
+# 🧪 Development
+
+Install dependencies:
+
+```powershell
 npm install
 ```
 
-## 3. Configure Environment
+Generate Prisma client:
 
-Create `.env`:
-
-```env
-DATABASE_URL="your_database_url"
-JWT_SECRET="your_jwt_secret"
-PORT=3000
+```powershell
+npx prisma generate
 ```
 
-> ⚠️ **Never commit `.env` to GitHub.**
+Run database migrations:
 
-## 4. Run
+```powershell
+npx prisma migrate dev
+```
 
-```bash
+Start development server:
+
+```powershell
 npm run dev
 ```
 
-Server:
+The development server currently runs on:
 
 ```text
 http://localhost:3000
 ```
 
-Health check:
+---
 
-```text
-GET /health
+# ✅ TypeScript Check
+
+Before committing changes:
+
+```powershell
+npx tsc --noEmit
 ```
 
-Expected:
-
-```json
-{
-  "status": "ok",
-  "message": "Ghost Mode backend is running"
-}
-```
+No output means the TypeScript check passed.
 
 ---
 
-# 🧬 Database Commands
+# 🗃️ Prisma
 
-### Check migration status
+Open Prisma Studio:
 
-```bash
-npx prisma migrate status
+```powershell
+npx prisma studio
 ```
 
-### Create migration
+Create a migration:
 
-```bash
-npx prisma migrate dev --name <migration-name>
+```powershell
+npx prisma migrate dev --name migration_name
 ```
 
-### Generate Prisma Client
+Generate Prisma client:
 
-```bash
+```powershell
 npx prisma generate
 ```
 
----
-
-# 🛣️ Roadmap
-
-<div align="center">
-
-| Phase | Feature | Status |
-|:---:|:---|:---:|
-| **01** | 🏗️ Backend Foundation | 🟢 **85%** |
-| **02** | 🔐 Authentication | ⚪ **0%** |
-| **03** | 👻 Ghost Mode Core | ⚪ **0%** |
-| **04** | ⚡ Real-Time System | ⚪ **0%** |
-| **05** | 🎨 Frontend Integration | ⚪ **0%** |
-| **06** | 🛡️ Security & Testing | ⚪ **0%** |
-| **07** | 🚀 Deployment | ⚪ **0%** |
-
-</div>
+> ⚠️ Avoid `prisma migrate reset` unless the database is intentionally being wiped during development.
 
 ---
 
-# 🎯 MVP Goal
+# 🔒 Security Principles
+
+## Passwords
+
+Passwords are never stored directly.
 
 ```text
-       👤 USER
-          │
-          ▼
-     🔐 AUTHENTICATE
-          │
-          ▼
-       ✉️ VERIFY
-          │
-          ▼
-      👻 ENTER GHOST
-          │
-          ▼
-    🤝 CONNECT PEERS
-          │
-          ▼
-     💬 COMMUNICATE
-          │
-          ▼
-       🧹 DISAPPEAR
+Password
+   ↓
+Argon2
+   ↓
+passwordHash
+   ↓
+Database
+```
+
+## OTPs
+
+OTP codes are never stored directly.
+
+```text
+OTP
+ ↓
+Argon2
+ ↓
+otpHash
+ ↓
+Database
+```
+
+## Reset Tokens
+
+Reset tokens are generated randomly and only their SHA-256 hashes are stored.
+
+```text
+Reset Token
+     ↓
+SHA-256
+     ↓
+resetTokenHash
+     ↓
+Database
+```
+
+## Email Privacy
+
+Password recovery does not reveal whether an account exists.
+
+---
+
+# 🌐 API Overview
+
+```text
+AUTH
+
+POST /auth/register
+POST /auth/request-otp
+POST /auth/verify-otp
+
+POST /auth/login
+
+POST /auth/forgot-password
+POST /auth/verify-reset-otp
+POST /auth/reset-password
+
+POST /auth/logout
 ```
 
 ---
 
-# 🔒 Privacy Principles
+# 🛣️ Backend Roadmap
 
-<div align="center">
-
-### 01 · COLLECT LESS
-Only collect information required for the feature.
-
-### 02 · STORE LESS
-Temporary information should remain temporary.
-
-### 03 · PROTECT WHAT EXISTS
-Sensitive information should be appropriately hashed or protected.
-
-### 04 · DEFINE DATA LIFETIMES
-Every stored piece of information should have a reason to exist.
-
-### 05 · PRIVACY BY DESIGN
-Privacy is part of the architecture — not an afterthought.
-
-</div>
-
----
-
-# 🤝 Development
-
-This project is currently under active development.
+## Phase 1 — Authentication
 
 ```text
-Idea
- │
- ▼
-Design
- │
- ▼
-Implementation
- │
- ▼
-Testing
- │
- ▼
-Security
- │
- ▼
-Deployment
- │
- ▼
-       👻
-   GHOST MODE
+██████████████████████████████████████████████████ 100%
 ```
+
+- [x] Registration
+- [x] Password authentication
+- [x] Email verification
+- [x] OTP system
+- [x] Login
+- [x] Sessions
+- [x] Forgot password
+- [x] Password reset
+- [x] Logout
 
 ---
 
-<div align="center">
+## Phase 2 — User System
 
-## 👻 GHOST MODE
+```text
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 0%
+```
 
-### *Communicate. Connect. Disappear.*
+Planned:
 
-<br>
+- [ ] User profiles
+- [ ] User preferences
+- [ ] Account settings
+- [ ] Profile privacy
+- [ ] Account deletion
 
-**Built with privacy in mind.**
+---
 
-</div>
+## Phase 3 — Ghost Mode Core
+
+```text
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 0%
+```
+
+Planned:
+
+- [ ] Core Ghost Mode functionality
+- [ ] User interactions
+- [ ] Privacy controls
+- [ ] Application state
+- [ ] Relevant API systems
+
+---
+
+## Phase 4 — Production Hardening
+
+```text
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 0%
+```
+
+Planned:
+
+- [ ] Rate limiting
+- [ ] Production environment configuration
+- [ ] Logging
+- [ ] Error monitoring
+- [ ] Security review
+- [ ] API documentation
+- [ ] Deployment
+- [ ] Production database
+
+---
+
+# 🧰 Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| TypeScript | Backend language |
+| Node.js | Runtime |
+| Fastify | HTTP server |
+| Prisma | ORM |
+| PostgreSQL | Database |
+| Argon2 | Password & OTP hashing |
+| Zod | Input validation |
+| Resend | Email delivery |
+| Crypto | Secure token generation |
+
+---
+
+# 🌐 Environment Variables
+
+The backend requires environment configuration such as:
+
+```env
+DATABASE_URL=your_database_url
+RESEND_API_KEY=your_resend_api_key
+PORT=3000
+```
+
+Never commit `.env` files or API keys to GitHub.
+
+---
+
+# 👻 Ghost Mode
+
+```text
+        ██████╗ ██╗  ██╗ ██████╗ ███████╗████████╗
+       ██╔════╝ ██║  ██║██╔═══██╗██╔════╝╚══██╔══╝
+       ██║  ███╗███████║██║   ██║███████╗   ██║
+       ██║   ██║██╔══██║██║   ██║╚════██║   ██║
+       ╚██████╔╝██║  ██║╚██████╔╝███████║   ██║
+        ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝   ╚═╝
+
+                 BACKEND
+```
+
+### Current Milestone
+
+> **Authentication foundation complete.**
+
+The backend is now ready for the next layer of Ghost Mode functionality.
