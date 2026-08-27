@@ -15,8 +15,8 @@ model User {
   createdAt          DateTime            @default(now())
   updatedAt          DateTime            @updatedAt
   emailVerifications EmailVerification[]
-  sessions           Session[]
   passwordResets     PasswordReset[]
+  sessions           Session[]
 }
 
 model Session {
@@ -43,16 +43,16 @@ model EmailVerification {
 }
 
 model PasswordReset {
-  id                 String    @id @default(cuid())
-  userId             String
-  otpHash            String
-  expiresAt          DateTime
-  createdAt          DateTime  @default(now())
-  attempts           Int       @default(0)
-  verifiedAt         DateTime?
-  resetTokenHash     String?
+  id                  String    @id @default(cuid())
+  userId              String
+  otpHash             String
+  expiresAt           DateTime
+  createdAt           DateTime  @default(now())
+  attempts            Int       @default(0)
+  verifiedAt          DateTime?
+  resetTokenHash      String?
   resetTokenExpiresAt DateTime?
-  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@index([resetTokenHash])
